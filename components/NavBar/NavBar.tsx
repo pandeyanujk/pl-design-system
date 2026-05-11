@@ -22,7 +22,7 @@ const MenuIcon = () => (
 export function NavBar({
   logo, logoHref = '/', items = [], notificationCount = 0,
   onNotificationClick, avatar, avatarFallback, userName, onAvatarClick,
-  onMenuClick, actions, className,
+  onMenuClick, actions, authed = true, unauthActions, className,
 }: NavBarProps) {
   return (
     <header className={clsx(styles.navbar, className)}>
@@ -52,16 +52,27 @@ export function NavBar({
         <div className={styles.actions}>
           {actions}
 
-          <button className={styles.iconButton} onClick={onNotificationClick} aria-label="Notifications">
-            <BellIcon />
-            {notificationCount > 0 && (
-              <span className={styles.notifBadge}>{notificationCount > 99 ? '99+' : notificationCount}</span>
-            )}
-          </button>
+          {authed ? (
+            <>
+              <button className={styles.iconButton} onClick={onNotificationClick} aria-label="Notifications">
+                <BellIcon />
+                {notificationCount > 0 && (
+                  <span className={styles.notifBadge}>{notificationCount > 99 ? '99+' : notificationCount}</span>
+                )}
+              </button>
 
-          <button className={styles.avatarBtn} onClick={onAvatarClick} aria-label={userName ?? 'Profile'}>
-            <Avatar name={userName ?? 'PL'} src={avatar} size="md" aria-label="" />
-          </button>
+              <button className={styles.avatarBtn} onClick={onAvatarClick} aria-label={userName ?? 'Profile'}>
+                <Avatar name={userName ?? 'PL'} src={avatar} size="md" aria-label="" />
+              </button>
+            </>
+          ) : (
+            <>
+              <button className={styles.iconButton} onClick={onNotificationClick} aria-label="Notifications">
+                <BellIcon />
+              </button>
+              {unauthActions}
+            </>
+          )}
         </div>
 
         <button className={styles.menuButton} onClick={onMenuClick} aria-label="Open menu">

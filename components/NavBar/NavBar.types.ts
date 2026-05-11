@@ -22,5 +22,9 @@ export interface NavBarProps {
   onAvatarClick?: () => void;
   onMenuClick?: () => void;
   actions?: ReactNode;
+  /** When false, hides bell + avatar and renders `unauthActions` instead. Defaults to true. */
+  authed?: boolean;
+  /** Slot for sign-in/sign-up buttons (or anything else) rendered on the right when `authed` is false. */
+  unauthActions?: ReactNode;
   className?: string;
 }
